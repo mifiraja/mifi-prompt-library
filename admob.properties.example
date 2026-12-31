@@ -1,0 +1,5 @@
+# Copy this file to admob.properties and replace with your own AdMob IDs.
+# The values below are Google's public test IDs, safe for development only.
+admobAppId=ca-app-pub-3940256099942544~3347511713
+admobBannerId=ca-app-pub-3940256099942544/6300978111
+admobInterstitialId=ca-app-pub-3940256099942544/1033173712
