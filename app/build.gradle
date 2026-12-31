@@ -1,0 +1,61 @@
+plugins {
+    id 'com.android.application'
+}
+
+// AdMob IDs live in admob.properties (git-ignored). Copy
+// admob.properties.example to admob.properties to build locally.
+def admobProps = new Properties()
+def admobPropsFile = file("$rootDir/admob.properties")
+if (admobPropsFile.exists()) {
+    admobPropsFile.withInputStream { admobProps.load(it) }
+} else {
+    file("$rootDir/admob.properties.example").withInputStream { admobProps.load(it) }
+}
+
+android {
+    namespace 'com.aipromptmifi.promptlibrary'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.aipromptmifi.promptlibrary"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        manifestPlaceholders = [admobAppId: admobProps['admobAppId']]
+        buildConfigField "String", "ADMOB_BANNER_ID", "\"${admobProps['admobBannerId']}\""
+        buildConfigField "String", "ADMOB_INTERSTITIAL_ID", "\"${admobProps['admobInterstitialId']}\""
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix ".debug"
+            versionNameSuffix "-debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    packaging {
+        resources {
+            excludes += ['/META-INF/{AL2.0,LGPL2.1}']
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
+}
